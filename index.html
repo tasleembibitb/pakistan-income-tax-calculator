@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistan Income Tax Calculator 2025-26 | FBR Salaried Slabs</title>
+<meta name="description" content="Calculate your income tax in Pakistan for Tax Year 2025-26 (FBR salaried slabs, Finance Act 2025). Monthly salary se annual tax, monthly tax aur take-home pay nikalein.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f7f4; color: #1c2b26; line-height: 1.6; }
+  header { background: linear-gradient(135deg, #01411c, #0b7a4b); color: #fff; text-align: center; padding: 36px 16px 28px; }
+  header h1 { font-size: 1.9rem; margin-bottom: 6px; }
+  header p { opacity: .92; max-width: 640px; margin: 0 auto; font-size: 1rem; }
+  .badge { display: inline-block; background: #fff; color: #01411c; font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+  main { max-width: 860px; margin: -18px auto 0; padding: 0 14px 40px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 4px 18px rgba(1,65,28,.10); padding: 22px; margin-bottom: 20px; }
+  .card h2 { color: #01411c; font-size: 1.25rem; margin-bottom: 12px; border-bottom: 2px solid #e3f2ec; padding-bottom: 8px; }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  input[type=number] { width: 100%; padding: 12px 14px; font-size: 1.1rem; border: 2px solid #0b7a4b; border-radius: 10px; outline: none; }
+  input[type=number]:focus { border-color: #01411c; box-shadow: 0 0 0 3px rgba(11,122,75,.18); }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  .samples button { background: #e3f2ec; color: #01411c; border: 1px solid #0b7a4b; border-radius: 20px; padding: 7px 14px; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .samples button:hover, .samples button.active { background: #0b7a4b; color: #fff; }
+  .calc-btn { width: 100%; background: #01411c; color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 1.05rem; font-weight: 700; cursor: pointer; margin-top: 14px; }
+  .calc-btn:hover { background: #0b7a4b; }
+  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 6px; }
+  .result-box { background: #f0f7f4; border: 1px solid #d5e8de; border-radius: 10px; padding: 14px; text-align: center; }
+  .result-box .lbl { font-size: .82rem; color: #4a6b5c; font-weight: 600; }
+  .result-box .val { font-size: 1.25rem; font-weight: 800; color: #01411c; margin-top: 4px; }
+  .result-box.highlight { background: #01411c; border-color: #01411c; }
+  .result-box.highlight .lbl { color: #c9ecd9; }
+  .result-box.highlight .val { color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid #e3f2ec; text-align: left; }
+  th { background: #01411c; color: #fff; }
+  td.num, th.num { text-align: right; }
+  tr:last-child td { border-bottom: none; }
+  .example { background: #f0f7f4; border-left: 4px solid #0b7a4b; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .example h3 { color: #01411c; font-size: 1rem; margin-bottom: 4px; }
+  .note { background: #fff8e1; border-left: 4px solid #f0a500; border-radius: 8px; padding: 14px; font-size: .92rem; }
+  .disclaimer { font-size: .85rem; color: #5a6b62; text-align: center; margin-top: 8px; }
+  footer { text-align: center; color: #5a6b62; font-size: .85rem; padding: 0 16px 30px; }
+  @media (max-width: 560px) { header h1 { font-size: 1.45rem; } .card { padding: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">🇵🇰 TAX YEAR 2025-26 &nbsp;•&nbsp; FINANCE ACT 2025</span>
+  <h1>Pakistan Income Tax Calculator</h1>
+  <p>Salaried individuals ke liye FBR income tax calculator. Apni monthly salary likhein aur annual tax, monthly tax aur take-home pay foran dekhein.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>💰 Apni Salary Likhein</h2>
+    <label for="salary">Monthly Gross Salary (PKR)</label>
+    <input type="number" id="salary" placeholder="e.g. 100,000" min="0" value="100000">
+    <div class="samples">
+      <span style="align-self:center;font-weight:600;font-size:.9rem;">Try karein:</span>
+      <button type="button" data-salary="50000">Rs 50,000</button>
+      <button type="button" data-salary="100000">Rs 100,000</button>
+      <button type="button" data-salary="150000">Rs 150,000</button>
+      <button type="button" data-salary="200000">Rs 200,000</button>
+      <button type="button" data-salary="300000">Rs 300,000</button>
+    </div>
+    <button class="calc-btn" type="button" onclick="calculate()">Calculate Tax →</button>
+
+    <div id="output" style="margin-top:18px;">
+      <div class="results">
+        <div class="result-box"><div class="lbl">Annual Salary</div><div class="val" id="r-annual">—</div></div>
+        <div class="result-box highlight"><div class="lbl">Annual Tax</div><div class="val" id="r-tax">—</div></div>
+        <div class="result-box"><div class="lbl">Monthly Tax</div><div class="val" id="r-mtax">—</div></div>
+        <div class="result-box"><div class="lbl">Monthly Take-Home</div><div class="val" id="r-takehome">—</div></div>
+        <div class="result-box"><div class="lbl">Annual Take-Home</div><div class="val" id="r-atakehome">—</div></div>
+        <div class="result-box"><div class="lbl">Effective Tax Rate</div><div class="val" id="r-rate">—</div></div>
+      </div>
+      <p id="r-surcharge" style="margin-top:10px;font-size:.92rem;color:#8a5a00;"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📊 Slab-wise Tax Breakdown</h2>
+    <table>
+      <thead><tr><th>Income Slab (Annual)</th><th>Rate</th><th class="num">Tax in this Slab</th></tr></thead>
+      <tbody id="breakdown"><tr><td colspan="3">Calculate dabayein to breakdown dekhein.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>📋 FBR Salaried Tax Slabs — Tax Year 2025-26</h2>
+    <table>
+      <thead><tr><th>Annual Taxable Income</th><th>Rate of Tax</th></tr></thead>
+      <tbody>
+        <tr><td>Up to Rs 600,000</td><td>0%</td></tr>
+        <tr><td>Rs 600,001 – 1,200,000</td><td>1% of amount exceeding Rs 600,000</td></tr>
+        <tr><td>Rs 1,200,001 – 2,200,000</td><td>Rs 6,000 + 11% of amount exceeding Rs 1,200,000</td></tr>
+        <tr><td>Rs 2,200,001 – 3,200,000</td><td>Rs 116,000 + 23% of amount exceeding Rs 2,200,000</td></tr>
+        <tr><td>Rs 3,200,001 – 4,100,000</td><td>Rs 346,000 + 30% of amount exceeding Rs 3,200,000</td></tr>
+        <tr><td>Above Rs 4,100,000</td><td>Rs 616,000 + 35% of amount exceeding Rs 4,100,000</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;font-size:.92rem;"><strong>Surcharge:</strong> 9% surcharge on tax (Section 4AB) if annual income exceeds Rs 10,000,000.</p>
+    <p style="font-size:.92rem;">Source: FBR Circular 01 of 2025-26 / Finance Act 2025, effective 1 July 2025. Salaried individuals only.</p>
+  </section>
+
+  <section class="card">
+    <h2>✅ Worked Examples</h2>
+    <div class="example">
+      <h3>Example 1 — Monthly Rs 100,000</h3>
+      Annual salary = 100,000 × 12 = Rs 1,200,000<br>
+      Tax = 1% of (1,200,000 − 600,000) = 1% × 600,000 = <strong>Rs 6,000 / year</strong> (Rs 500 / month)<br>
+      Take-home = 100,000 − 500 = <strong>Rs 99,500 / month</strong>
+    </div>
+    <div class="example">
+      <h3>Example 2 — Monthly Rs 150,000</h3>
+      Annual salary = 150,000 × 12 = Rs 1,800,000<br>
+      Tax = 6,000 + 11% of (1,800,000 − 1,200,000) = 6,000 + 66,000 = <strong>Rs 72,000 / year</strong> (Rs 6,000 / month)<br>
+      Take-home = 150,000 − 6,000 = <strong>Rs 144,000 / month</strong>
+    </div>
+    <div class="example">
+      <h3>Example 3 — Monthly Rs 200,000</h3>
+      Annual salary = 200,000 × 12 = Rs 2,400,000<br>
+      Tax = 116,000 + 23% of (2,400,000 − 2,200,000) = 116,000 + 46,000 = <strong>Rs 162,000 / year</strong> (Rs 13,500 / month)<br>
+      Take-home = 200,000 − 13,500 = <strong>Rs 186,500 / month</strong>
+    </div>
+    <div class="note">💡 Monthly Rs 50,000 (annual Rs 600,000) par <strong>koi tax nahi</strong> — 0% slab mein aata hai.</div>
+  </section>
+
+  <p class="disclaimer">Disclaimer: This calculator is an estimate based on FBR salaried slabs for Tax Year 2025-26. It is not tax advice. Actual tax may differ due to surcharge, rebates, allowances or other income. Please consult a tax professional or FBR for official guidance.</p>
+</main>
+<footer>Pakistan Income Tax Calculator • Tax Year 2025-26 • FBR Salaried Slabs</footer>
+
+<script>
+const SLABS = [
+  { from: 0,         to: 600000,   rate: 0,    base: 0 },
+  { from: 600000,    to: 1200000,  rate: 0.01, base: 0 },
+  { from: 1200000,   to: 2200000,  rate: 0.11, base: 6000 },
+  { from: 2200000,   to: 3200000,  rate: 0.23, base: 116000 },
+  { from: 3200000,   to: 4100000,  rate: 0.30, base: 346000 },
+  { from: 4100000,   to: Infinity, rate: 0.35, base: 616000 }
+];
+const fmt = n => 'Rs ' + Math.round(n).toLocaleString('en-PK');
+
+function calcTax(annual) {
+  let tax = 0;
+  for (const s of SLABS) {
+    if (annual > s.from) {
+      const taxable = Math.min(annual, s.to) - s.from;
+      tax += taxable * s.rate;
+    }
+  }
+  let surcharge = 0;
+  if (annual > 10000000) surcharge = tax * 0.09;
+  return { tax: tax + surcharge, baseTax: tax, surcharge };
+}
+
+function slabBreakdown(annual) {
+  return SLABS.map(s => {
+    const inSlab = Math.max(0, Math.min(annual, s.to) - s.from);
+    const label = s.to === Infinity
+      ? 'Above Rs 4,100,000'
+      : 'Rs ' + s.from.toLocaleString('en-PK') + ' – ' + s.to.toLocaleString('en-PK');
+    return { label, rate: (s.rate * 100) + '%', tax: inSlab * s.rate };
+  });
+}
+
+function calculate() {
+  const monthly = parseFloat(document.getElementById('salary').value) || 0;
+  const annual = monthly * 12;
+  const { tax, surcharge } = calcTax(annual);
+  const monthlyTax = tax / 12;
+  document.getElementById('r-annual').textContent = fmt(annual);
+  document.getElementById('r-tax').textContent = fmt(tax);
+  document.getElementById('r-mtax').textContent = fmt(monthlyTax);
+  document.getElementById('r-takehome').textContent = fmt(monthly - monthlyTax);
+  document.getElementById('r-atakehome').textContent = fmt(annual - tax);
+  document.getElementById('r-rate').textContent = annual > 0 ? (tax / annual * 100).toFixed(2) + '%' : '0%';
+  document.getElementById('r-surcharge').textContent = surcharge > 0
+    ? '⚠️ 9% surcharge (Section 4AB) included: ' + fmt(surcharge) + ' — annual income exceeds Rs 10,000,000.'
+    : '';
+  document.getElementById('breakdown').innerHTML = slabBreakdown(annual)
+    .map(r => '<tr><td>' + r.label + '</td><td>' + r.rate + '</td><td class="num">' + fmt(r.tax) + '</td></tr>')
+    .join('');
+}
+
+document.querySelectorAll('.samples button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.samples button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('salary').value = btn.dataset.salary;
+    calculate();
+  });
+});
+document.getElementById('salary').addEventListener('input', calculate);
+calculate();
+</script>
+</body>
+</html>
